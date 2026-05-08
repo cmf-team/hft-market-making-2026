@@ -278,4 +278,4 @@ __marimo__/
 ### VisualStudioCode Patch ###
 # Ignore all local history of files
 .history
-.ionide
+.ionide.DS_Store
