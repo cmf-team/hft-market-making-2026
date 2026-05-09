@@ -1,5 +1,10 @@
 # CMF HFT Market-Making Backtester
 
+## Related Python study repository
+
+For layered Python research, replay, and backtesting work around HFT market
+making, see [`fill_or_cry`](https://github.com/yobeen/fill_or_cry).
+
 ## Directory structure
 
 ```
