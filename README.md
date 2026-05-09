@@ -1,117 +1,56 @@
-# CMF HFT Market-Making Backtester
+# CMF HFT Market-Making Backtester — submission
 
-## Directory structure
+## Решение
 
-```
-.
-├── 3rdparty                    # place holder for 3rd party libraries (downloaded during the build)
-├── build                       # local build tree used by CMake
-├    ├── bin                    # generated binaries
-├    ├── lib                    # generated libs (including those, which are built from 3rd party sources)
-├    ├── cfg                    # generated config files (if any)
-├    └── include                # generated include files (installed during the build for 3rd party sources)
-├── cmake                       # cmake helper scripts
-├── config                      # example config files
-├── scripts                     # shell (and other) maintenance scripts
-├── src                         # source files
-├    ├── common                 # common utility files
-├    ├── ...                    # ...
-├    └── main                   # main() for hft-market-making app
-├── test                        # unit-tests and other tests
-├── CMakeLists.txt              # main build script
-└── README.md                   # this README
-```
+Реализовано на **Python**. Лежит в папке [`solution/`](./solution/) этого форка.
 
-## OS
+**Зеркало в отдельном репозитории:** https://github.com/l-arkadiy-l/HFT_exam
 
-Our primary platform is Linux, but nothing prevents it to be built and run on other OS.
-The following commands are for Linux users.
-Other users are encouraged to add the corresponding instructions for required steps in this README.
-
-## Build
-
-Install dependencies once:
+### Что внутри `solution/`
 
 ```
-sudo apt install -y cmake g++ clang-format
+solution/
+├── README.md            описание архитектуры, формул AS-2008, калибровки sigma, roadmap
+├── run_backtest.py      CLI запуск бэктеста
+├── requirements.txt     зависимости (pandas, numpy, matplotlib, jupyter)
+├── configs/
+│   └── default.yaml     параметры стратегий и grid sweep
+├── src/
+│   ├── config.py        PRICE_SCALE, EngineConfig, StrategyConfig
+│   ├── reader.py        стриминг tardis.dev CSV, k-way merge по timestamp
+│   ├── lob.py           LimitOrderBook (bids/asks, mid, microprice, imbalance)
+│   ├── orders.py        OrderManager (place / cancel / track)
+│   ├── metrics.py       cash, inventory, PnL, fills, time-series
+│   ├── engine.py        event loop + trade-based matching
+│   └── strategies.py    BaselineStrategy, AvellanedaStoikov2008, microprice variant
+├── notebooks/
+│   └── report.ipynb     полный performance-отчёт со всеми графиками
+└── data/MD/sample/      sample dataset (1 час, ~7k LOB snaps, ~58k trades)
 ```
 
-Build using cmake:
+Полные данные (1.8 GB) не закоммичены, они gitignore'нуты — кладутся локально в `solution/data/MD/`.
 
-```
-cmake -B build -S .
-cmake --build build -j
-```
-
-or
-
-```
-mkdir -p build
-pushd build
-cmake ..
-make -j VERBOSE=1
-popd
-```
-
-## Test
-
-To run unit tests:
-
-```
-ctest --test-dir build -j
-```
-
-or
-
-```
-pushd build
-ctest -j
-popd
-```
-
-or
-
-```
-build/bin/test/hft-market-making-tests
-```
-
-## Run
-
-HFT market-making app:
-
-```
-build/bin/hft-market-making
-```
-
-## Contributing
-
-Install UV, create a virtual environment, and install the project dependencies:
+### Запуск
 
 ```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
-uv sync
+cd solution
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+
+# Бэктест из CLI
+.venv/bin/python run_backtest.py --strategy as2008 --data data/MD/sample
+
+# Полный отчёт
+.venv/bin/python -m ipykernel install --user --name=hft_backtester
+# → открыть notebooks/report.ipynb с этим kernel и run all
 ```
 
-Then activate the virtual environment and set up the git pre-commit hooks:
+Подробности и анализ — в [solution/README.md](./solution/README.md).
 
-```bash
-source .venv/bin/activate
-pre-commit install
-```
+---
 
-After that, formatting and linting will run automatically before each commit.
-If the source code does not meet the required formatting rules, the hook will
-modify the files and stop the commit, and you will need to stage the updated
-changes manually.
+## Original CMF C++ scaffold
 
-To run formatting and linting yourself, use one of these commands:
-
-```bash
-pre-commit run --files file.py
-pre-commit run --all-files
-```
-
-The current pre-commit hooks do the following:
-- format and lint C++ code with `clang-format`;
-- format and lint Python code with `ruff`;
-- strip outputs from Jupyter notebooks.
+Оригинальный C++ scaffold из upstream сохранён (`cmake/`, `src/`, `test/`,
+`CMakeLists.txt`), но не использовался — решение целиком на Python
+(Python Alternative Path, см. submission instructions).
