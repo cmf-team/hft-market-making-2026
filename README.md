@@ -1,5 +1,9 @@
 # CMF HFT Market-Making Backtester
 
+Python implementation» / «CMF submission — separate Python repository
+https://github.com/Gabnasyrov/CMF_HFT_2026
+https://github.com/Gabnasyrov/CMF_HFT_2026/blob/main/README.md
+
 ## Directory structure
 
 ```
