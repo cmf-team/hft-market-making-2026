@@ -1,0 +1,35 @@
+{
+  "label": "AS-2008",
+  "summary": {
+    "final_cash": -547.0442199000406,
+    "final_inventory": -839.0,
+    "final_mark": 0.00794375,
+    "final_equity": -553.7090261500406,
+    "turnover": 5680611.163385034,
+    "fills": 781465,
+    "buy_qty": 332480756.0,
+    "sell_qty": 332481595.0,
+    "events_processed": 22337442,
+    "wall_seconds": 78.62266778945923,
+    "flat_at_end": true,
+    "per_trade": false,
+    "place_latency_us": 1000,
+    "cancel_latency_us": 1000,
+    "label": "AS-2008",
+    "strategy_class": "AvellanedaStoikov"
+  },
+  "derived": {
+    "n_marks": 5001,
+    "samples_per_day": 864.2566340170333,
+    "mean_return_per_sample": -0.11072030492000813,
+    "std_return_per_sample": 0.05676089633975538,
+    "sharpe_annualised": -57.34550598649172,
+    "max_drawdown_abs": -553.6015246000405,
+    "max_drawdown_relative_to_turnover": 9.745457111522372e-05,
+    "fills_per_minute": 93.76635769627448,
+    "avg_holding_time_seconds": 103.8030161190379,
+    "inventory_p95": 1675.0,
+    "inventory_p05": -1845.0,
+    "inventory_max_abs": 5766.0
+  }
+}

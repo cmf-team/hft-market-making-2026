@@ -1,0 +1,38 @@
+# Avellaneda-Stoikov 2018 (microprice + asymmetric kappa) backtest config.
+data:
+  lob_path: MD/lob.csv
+  trades_path: MD/trades.csv
+  lob_rows: 50000
+  trade_rows: 1000000
+
+engine:
+  per_trade: false
+  place_latency_us: 1000
+  cancel_latency_us: 1000
+  mark_every: 200
+  progress_every: 100000
+
+strategy:
+  gamma: 0.5
+  # kappa is the fallback for any side whose own kappa_* is left at 0.
+  kappa: 5000000.0
+  # Side-specific intensity decay. With kappa_bid > kappa_ask, our bid
+  # half-spread is narrower than ask — appropriate when bids fill faster
+  # than asks (downtrend / sell-pressure regime). For symmetric markets
+  # leave them equal.
+  kappa_bid: 5000000.0
+  kappa_ask: 5000000.0
+  reference_price: microprice    # or "mid"
+  order_qty: 1000.0
+  horizon_mode: fixed
+  horizon_us: 300000000          # 5 minutes
+  requote_min_dt_us: 200000
+  tick_size: 0.0000001
+  min_requote_ticks: 1.0
+  max_inventory: 50000
+  cross_safe: true
+  cross_safe_buffer_ticks: 1.0
+  vol_sample_interval_us: 1000000
+  vol_window: 1024
+  vol_min_samples: 64
+  sigma_floor: 1.0e-6
