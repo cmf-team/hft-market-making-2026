@@ -1,117 +1,49 @@
-# CMF HFT Market-Making Backtester
+# HFT Market Making Backtester
 
-## Directory structure
+A for-loop backtesting system for analyzing HFT market making strategies.
+   
+## Usage
 
-```
-.
-├── 3rdparty                    # place holder for 3rd party libraries (downloaded during the build)
-├── build                       # local build tree used by CMake
-├    ├── bin                    # generated binaries
-├    ├── lib                    # generated libs (including those, which are built from 3rd party sources)
-├    ├── cfg                    # generated config files (if any)
-├    └── include                # generated include files (installed during the build for 3rd party sources)
-├── cmake                       # cmake helper scripts
-├── config                      # example config files
-├── scripts                     # shell (and other) maintenance scripts
-├── src                         # source files
-├    ├── common                 # common utility files
-├    ├── ...                    # ...
-├    └── main                   # main() for hft-market-making app
-├── test                        # unit-tests and other tests
-├── CMakeLists.txt              # main build script
-└── README.md                   # this README
-```
-
-## OS
-
-Our primary platform is Linux, but nothing prevents it to be built and run on other OS.
-The following commands are for Linux users.
-Other users are encouraged to add the corresponding instructions for required steps in this README.
-
-## Build
-
-Install dependencies once:
-
-```
-sudo apt install -y cmake g++ clang-format
-```
-
-Build using cmake:
-
-```
-cmake -B build -S .
-cmake --build build -j
-```
-
-or
-
-```
-mkdir -p build
-pushd build
-cmake ..
-make -j VERBOSE=1
-popd
-```
-
-## Test
-
-To run unit tests:
-
-```
-ctest --test-dir build -j
-```
-
-or
-
-```
-pushd build
-ctest -j
-popd
-```
-
-or
-
-```
-build/bin/test/hft-market-making-tests
-```
-
-## Run
-
-HFT market-making app:
-
-```
-build/bin/hft-market-making
-```
-
-## Contributing
-
-Install UV, create a virtual environment, and install the project dependencies:
+### Setup
 
 ```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
-uv sync
-```
-
-Then activate the virtual environment and set up the git pre-commit hooks:
-
-```bash
+# Create virtual environment
+uv venv
 source .venv/bin/activate
-pre-commit install
+
+# Install dependencies
+uv pip sync pyproject.toml
 ```
 
-After that, formatting and linting will run automatically before each commit.
-If the source code does not meet the required formatting rules, the hook will
-modify the files and stop the commit, and you will need to stage the updated
-changes manually.
+### Run Backtest
+```bash
+PYTHONPATH=src python main.py
+```
 
-To run formatting and linting yourself, use one of these commands:
+### Grid Search
+```bash
+PYTHONPATH=src python scripts/grid_search.py
+```
+
+### Analyze Data
+```bash
+PYTHONPATH=src python scripts/analyze_lob.py
+PYTHONPATH=src python scripts/analyze_trades.py
+```
+
+### Convert CSV to Parquet
+```bash
+PYTHONPATH=src python scripts/convert_to_parquet.py
+```
+
+## Testing
 
 ```bash
-pre-commit run --files file.py
-pre-commit run --all-files
+PYTHONPATH=src python -m pytest tests/ -v
 ```
 
-The current pre-commit hooks do the following:
-- format and lint C++ code with `clang-format`;
-- format and lint Python code with `ruff`;
-- strip outputs from Jupyter notebooks.
+48 tests covering:
+- Inventory tracking
+- AS strategy (volatility, quotes, cancellation)
+- Data provider streaming
+- Chart generation
