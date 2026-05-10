@@ -1,0 +1,33 @@
+# Same as default.yaml but applies a 1 bps maker rebate per fill,
+# representative of Binance/OKX maker incentive tiers. The rebate is
+# paid on every passive fill regardless of side.
+data:
+  lob_path: lob.csv
+  trades_path: trades.csv
+  levels: 5
+  start_us: 1722470400000000
+  end_us:   1722472200000000
+
+engine:
+  bar_us: 100000
+  queue_model: optimistic
+  cross_protect: true
+  record_every_us: 1000000
+  fee_bps: -1.0                # negative = rebate
+
+strategy:
+  name: AS-Microprice
+  params:
+    gamma: 0.1
+    sigma: null
+    A: 0.7351
+    k: 631710.7984
+    T_sec: 600.0
+    order_size: 1.0
+    quote_throttle_us: 100000
+    inventory_cap: 10.0
+    vol_halflife_sec: 30.0
+    k_window_sec: 60.0
+    tick_size: 1.0e-7
+    imbalance_skew: 0.5
+    vol_shrink: true

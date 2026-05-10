@@ -1,0 +1,30 @@
+# Default backtest configuration. Methodology aligned with the
+# reference paper (resampling to 100 ms; offline-calibrated A and k;
+# 1-lot orders; small inventory cap; Poisson-style optimistic fills).
+data:
+  lob_path: lob.csv
+  trades_path: trades.csv
+  levels: 5
+  start_us: 1722470400000000
+  end_us:   1722472200000000   # +30 minutes
+
+engine:
+  bar_us: 100000               # 100 ms resampling
+  queue_model: optimistic      # paper's intensity model has no queue
+  cross_protect: true
+  record_every_us: 1000000
+
+strategy:
+  name: AS-2008                # 'AS-2008' | 'AS-Microprice'
+  params:
+    gamma: 0.1
+    sigma: null                # estimated online from mid (EWMA)
+    A: 0.7351                  # GLF-calibrated on this 30-min window
+    k: 631710.7984
+    T_sec: 600.0
+    order_size: 1.0            # 1 lot per quote (lots = base units)
+    quote_throttle_us: 100000  # one quote per 100 ms bar
+    inventory_cap: 10.0
+    vol_halflife_sec: 30.0
+    k_window_sec: 60.0
+    tick_size: 1.0e-7

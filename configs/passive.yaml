@@ -1,0 +1,26 @@
+data:
+  lob_path: lob.csv
+  trades_path: trades.csv
+  levels: 5
+  start_us: 1722470400000000
+  end_us:   1722472200000000
+
+engine:
+  queue_model: strict
+  record_every_us: 1000000
+
+strategy:
+  name: AS-Microprice
+  params:
+    gamma: 5.0
+    sigma: null
+    k: null
+    T_sec: 600.0
+    order_size: 5000.0
+    quote_throttle_us: 250000
+    inventory_cap: 50000.0
+    vol_halflife_sec: 30.0
+    k_window_sec: 60.0
+    tick_size: 1.0e-7
+    imbalance_skew: 1.0
+    vol_shrink: true
