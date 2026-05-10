@@ -1,0 +1,58 @@
+{
+  "as2008": {
+    "strategy": "AS-2008",
+    "n_fills": 851,
+    "fills_per_min": 28.399799766394125,
+    "duration_sec": 1797.9,
+    "final_pnl": -0.0008645499999999084,
+    "final_inventory": 3.0,
+    "max_inventory_abs": 10.0,
+    "inventory_std": 5.648478359576996,
+    "turnover": 9.400108100000002,
+    "pnl_per_turnover_bps": -0.9197234657332379,
+    "pnl_sharpe_ann": -203.51173663344898,
+    "max_drawdown": -0.0010391999999998652
+  },
+  "asmicro": {
+    "strategy": "AS-Microprice",
+    "n_fills": 1186,
+    "fills_per_min": 39.57950942766561,
+    "duration_sec": 1797.9,
+    "final_pnl": -0.0013402999999998916,
+    "final_inventory": 2.0,
+    "max_inventory_abs": 10.0,
+    "inventory_std": 6.205560176278693,
+    "turnover": 13.100086400000029,
+    "pnl_per_turnover_bps": -1.0231230230663888,
+    "pnl_sharpe_ann": -303.3640052092979,
+    "max_drawdown": -0.001529199999999873
+  },
+  "asmicro_rebate": {
+    "strategy": "AS-Microprice",
+    "n_fills": 1186,
+    "fills_per_min": 39.57950942766561,
+    "duration_sec": 1797.9,
+    "final_pnl": -3.029135999990315e-05,
+    "final_inventory": 2.0,
+    "max_inventory_abs": 10.0,
+    "inventory_std": 6.205560176278693,
+    "turnover": 13.100086400000029,
+    "pnl_per_turnover_bps": -0.023123023066399837,
+    "pnl_sharpe_ann": -6.7836334358399,
+    "max_drawdown": -0.000548418609999976
+  },
+  "asmicro_rebate15": {
+    "strategy": "AS-Microprice",
+    "n_fills": 1186,
+    "fills_per_min": 39.57950942766561,
+    "duration_sec": 1797.9,
+    "final_pnl": 0.0006247129599998603,
+    "final_inventory": 2.0,
+    "max_inventory_abs": 10.0,
+    "inventory_std": 6.205560176278693,
+    "turnover": 13.100086400000029,
+    "pnl_per_turnover_bps": 0.4768769769334185,
+    "pnl_sharpe_ann": 138.72488457001833,
+    "max_drawdown": -0.00035480349499995845
+  }
+}

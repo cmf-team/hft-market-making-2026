@@ -1,0 +1,14 @@
+{
+  "strategy": "AS-Microprice",
+  "n_fills": 1186,
+  "fills_per_min": 39.57950942766561,
+  "duration_sec": 1797.9,
+  "final_pnl": -0.0013402999999998916,
+  "final_inventory": 2.0,
+  "max_inventory_abs": 10.0,
+  "inventory_std": 6.205560176278693,
+  "turnover": 13.100086400000029,
+  "pnl_per_turnover_bps": -1.0231230230663888,
+  "pnl_sharpe_ann": -303.3640052092979,
+  "max_drawdown": -0.001529199999999873
+}

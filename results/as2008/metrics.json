@@ -1,0 +1,14 @@
+{
+  "strategy": "AS-2008",
+  "n_fills": 851,
+  "fills_per_min": 28.399799766394125,
+  "duration_sec": 1797.9,
+  "final_pnl": -0.0008645499999999084,
+  "final_inventory": 3.0,
+  "max_inventory_abs": 10.0,
+  "inventory_std": 5.648478359576996,
+  "turnover": 9.400108100000002,
+  "pnl_per_turnover_bps": -0.9197234657332379,
+  "pnl_sharpe_ann": -203.51173663344898,
+  "max_drawdown": -0.0010391999999998652
+}
