@@ -1,0 +1,35 @@
+{
+  "label": "AS-2018 (microprice)",
+  "summary": {
+    "final_cash": -4.400458000000349,
+    "final_inventory": -409.0,
+    "final_mark": 0.011000349999999999,
+    "final_equity": -8.899601150000347,
+    "turnover": 99352.79402680088,
+    "fills": 10851,
+    "buy_qty": 4496981.0,
+    "sell_qty": 4497390.0,
+    "events_processed": 196957,
+    "wall_seconds": 0.9533061981201172,
+    "flat_at_end": true,
+    "per_trade": false,
+    "place_latency_us": 1000,
+    "cancel_latency_us": 1000,
+    "label": "AS-2018 (microprice)",
+    "strategy_class": "AvellanedaStoikov2018"
+  },
+  "derived": {
+    "n_marks": 101,
+    "samples_per_day": 881.4524683429662,
+    "mean_return_per_sample": -0.08793699600000346,
+    "std_return_per_sample": 0.036365488004989975,
+    "sharpe_annualised": -71.79292616981866,
+    "max_drawdown_abs": -8.793699600000348,
+    "max_drawdown_relative_to_turnover": 8.850983695162319e-05,
+    "fills_per_minute": 65.12111635635223,
+    "avg_holding_time_seconds": 122.2199160888889,
+    "inventory_p95": 1754.0,
+    "inventory_p05": -2068.0,
+    "inventory_max_abs": 3620.0
+  }
+}

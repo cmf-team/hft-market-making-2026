@@ -1,117 +1,98 @@
-# CMF HFT Market-Making Backtester
+# CMF HFT Market-Making Backtester (Python)
 
-## Directory structure
+Python implementation of the CMF Advanced Quantitative Analytics 2026
+entrance task: an event-driven LOB backtester and two market-making
+strategies (Avellaneda–Stoikov 2008 and the 2018 microprice extension).
+
+Full architectural and performance write-up: [REPORT.md](REPORT.md).
+
+## Layout
 
 ```
 .
-├── 3rdparty                    # place holder for 3rd party libraries (downloaded during the build)
-├── build                       # local build tree used by CMake
-├    ├── bin                    # generated binaries
-├    ├── lib                    # generated libs (including those, which are built from 3rd party sources)
-├    ├── cfg                    # generated config files (if any)
-├    └── include                # generated include files (installed during the build for 3rd party sources)
-├── cmake                       # cmake helper scripts
-├── config                      # example config files
-├── scripts                     # shell (and other) maintenance scripts
-├── src                         # source files
-├    ├── common                 # common utility files
-├    ├── ...                    # ...
-├    └── main                   # main() for hft-market-making app
-├── test                        # unit-tests and other tests
-├── CMakeLists.txt              # main build script
-└── README.md                   # this README
+├── backtester/                  # engine library
+│   ├── data.py                  # CSV loaders + merged event stream
+│   ├── book.py                  # numpy-backed snapshot view
+│   ├── orders.py                # Order, OrderManager, latency-aware lifecycle
+│   ├── matching.py              # price-cross matching (scalar + vectorised)
+│   ├── volatility.py            # rolling log-return std estimator
+│   ├── metrics.py               # cash, inventory, turnover, equity
+│   ├── strategy.py              # Strategy base + Context
+│   ├── engine.py                # event loop (per-trade and batched modes)
+│   └── reporting.py             # derived metrics + matplotlib plots
+├── strategies/
+│   ├── naive_mm.py              # fixed-spread MM (smoke tests)
+│   ├── avellaneda_stoikov.py    # AS-2008
+│   └── avellaneda_stoikov_2018.py  # microprice + asymmetric kappa
+├── configs/
+│   ├── as_default.yaml
+│   └── as2018_default.yaml
+├── run_backtest.py              # single-strategy runner
+├── compare.py                   # A/B AS-2008 vs AS-2018 on identical data
+├── inspect_telemetry.py         # AS quote sanity check
+├── reports/                     # generated per-run artifacts (committed)
+└── REPORT.md                    # full technical report
 ```
 
-## OS
+## Requirements
 
-Our primary platform is Linux, but nothing prevents it to be built and run on other OS.
-The following commands are for Linux users.
-Other users are encouraged to add the corresponding instructions for required steps in this README.
+- Python 3.10+
+- `numpy`, `pandas`, `matplotlib`
+- `pyyaml` (optional — `run_backtest.py` ships with a minimal fallback parser)
 
-## Build
-
-Install dependencies once:
-
-```
-sudo apt install -y cmake g++ clang-format
+```bash
+pip install numpy pandas matplotlib pyyaml
 ```
 
-Build using cmake:
+## Data
+
+The configs reference market data under `MD/`:
 
 ```
-cmake -B build -S .
-cmake --build build -j
+MD/lob.csv      # LOB snapshots, top 25 levels per side
+MD/trades.csv   # public trades (side, price, amount)
 ```
 
-or
-
-```
-mkdir -p build
-pushd build
-cmake ..
-make -j VERBOSE=1
-popd
-```
-
-## Test
-
-To run unit tests:
-
-```
-ctest --test-dir build -j
-```
-
-or
-
-```
-pushd build
-ctest -j
-popd
-```
-
-or
-
-```
-build/bin/test/hft-market-making-tests
-```
+`MD/` is gitignored — drop the supplied dataset there before running, or
+override paths in the config (`data.lob_path`, `data.trades_path`).
 
 ## Run
 
-HFT market-making app:
-
-```
-build/bin/hft-market-making
-```
-
-## Contributing
-
-Install UV, create a virtual environment, and install the project dependencies:
+Single backtest:
 
 ```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
-uv sync
+python run_backtest.py --config configs/as_default.yaml
+python run_backtest.py --config configs/as2018_default.yaml
 ```
 
-Then activate the virtual environment and set up the git pre-commit hooks:
+Smoke test with the trivial fixed-spread MM:
 
 ```bash
-source .venv/bin/activate
-pre-commit install
+python run_backtest.py --strategy naive
 ```
 
-After that, formatting and linting will run automatically before each commit.
-If the source code does not meet the required formatting rules, the hook will
-modify the files and stop the commit, and you will need to stage the updated
-changes manually.
-
-To run formatting and linting yourself, use one of these commands:
+A/B comparison of AS-2008 vs AS-2018 on identical data:
 
 ```bash
-pre-commit run --files file.py
-pre-commit run --all-files
+python compare.py
 ```
 
-The current pre-commit hooks do the following:
-- format and lint C++ code with `clang-format`;
-- format and lint Python code with `ruff`;
-- strip outputs from Jupyter notebooks.
+Quote-shape sanity check:
+
+```bash
+python inspect_telemetry.py
+```
+
+## Reports
+
+Each run writes to `reports/<tag>/`:
+
+- `summary.json` — final metrics (PnL, turnover, max inventory, fills, …)
+- `equity.png`, `inventory.png`, `quotes.png` — diagnostic plots
+- `events.csv` — per-fill trace
+
+Pre-computed runs from the supplied dataset are checked into [reports/](reports/).
+
+## License
+
+MIT (inherited from the upstream `cmf-team/hft-market-making-2026` repo).

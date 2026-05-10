@@ -1,0 +1,33 @@
+{
+  "label": "as",
+  "summary": {
+    "final_cash": -26.20115840000068,
+    "final_inventory": 336.0,
+    "final_mark": 0.01052705,
+    "final_equity": -22.66406960000068,
+    "turnover": 255248.31820540148,
+    "fills": 28050,
+    "buy_qty": 11777456.0,
+    "sell_qty": 11777120.0,
+    "events_processed": 652166,
+    "wall_seconds": 2.329253673553467,
+    "flat_at_end": true,
+    "per_trade": false,
+    "place_latency_us": 1000,
+    "cancel_latency_us": 1000
+  },
+  "derived": {
+    "n_marks": 251,
+    "samples_per_day": 870.9384761682534,
+    "mean_return_per_sample": -0.0902262722000027,
+    "std_return_per_sample": 0.059897706131303755,
+    "sharpe_annualised": -44.454585192022854,
+    "max_drawdown_abs": -22.556568050000678,
+    "max_drawdown_relative_to_turnover": 8.83710741312275e-05,
+    "fills_per_minute": 67.3230541642106,
+    "avg_holding_time_seconds": 108.33370641666667,
+    "inventory_p95": 1576.0,
+    "inventory_p05": -2185.0,
+    "inventory_max_abs": 3839.0
+  }
+}
