@@ -1,0 +1,9 @@
+numpy
+cython
+numba
+tqdm
+joblib
+posix_ipc
+plotly<6
+plotly-resampler
+optuna
