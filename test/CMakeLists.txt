@@ -20,6 +20,9 @@ add_executable(${TARGET} ${TEST_SRC})
 target_link_libraries(${TARGET} PRIVATE
     Catch2-static-lib
     hft-market-making-common
+    hft-market-making-engine
+    hft-market-making-strategy
+    hft-market-making-data
 )
 
 # Register the tests with CTest

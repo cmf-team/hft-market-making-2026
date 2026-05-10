@@ -6,6 +6,9 @@ set(TARGET hft-market-making-lib)
 add_library(${TARGET} STATIC ${SRC})
 target_link_libraries(${TARGET} PUBLIC
     hft-market-making-common
+    hft-market-making-engine
+    hft-market-making-strategy
+    hft-market-making-data
 )
 
 # executable
