@@ -1,2 +1,5 @@
 add_subdirectory(common)
+add_subdirectory(engine)
+add_subdirectory(strategy)
+add_subdirectory(data)
 add_subdirectory(main)
