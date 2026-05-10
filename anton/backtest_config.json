@@ -1,0 +1,40 @@
+{
+  "data": {
+    "lob_path": "lob.csv",
+    "trades_path": "trades.csv"
+  },
+  "simulation": {
+    "steps": 3000,
+    "window_size": 800,
+    "window_starts": [0, 1200, 2400]
+  },
+  "execution": {
+    "maker_fee_bps": 0.5,
+    "taker_fee_bps": 1.0,
+    "latency_steps": 1,
+    "queue_fill_ratio": 0.35
+  },
+  "strategy": {
+    "as2008": {
+      "gamma": 0.01,
+      "sigma": 0.001,
+      "horizon_steps": 200,
+      "k": 200000.0,
+      "tick_size": 0.000001,
+      "order_size": 1000.0
+    },
+    "enhanced": {
+      "gamma": 0.01,
+      "sigma": 0.001,
+      "horizon_steps": 200,
+      "k": 200000.0,
+      "tick_size": 0.000001,
+      "order_size": 1000.0,
+      "microprice_weight": 0.6,
+      "max_signal_skew": 0.000005
+    }
+  },
+  "output": {
+    "performance_report": "performance_report.md"
+  }
+}
