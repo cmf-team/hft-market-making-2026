@@ -1,3 +1,6 @@
+# Link to my Python project repository:
+https://github.com/alexeyshumilov04/cmf_entrance_task_marketmaking
+
 # CMF HFT Market-Making Backtester
 
 ## Directory structure
