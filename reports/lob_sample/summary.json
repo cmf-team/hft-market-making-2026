@@ -1,0 +1,20 @@
+{
+  "backtest_rows": 100000,
+  "calibration_rows": 50000,
+  "data": "MD/lob.csv",
+  "gamma": 0.1,
+  "k": 10000000.000059389,
+  "order_size": 1000.0,
+  "sigma": 1.7584512931139793e-06,
+  "summary": {
+    "final_cash": 4042.222315141376,
+    "final_inventory": -410000.0,
+    "final_pnl": -174.19718485862404,
+    "max_abs_inventory": 482000.0,
+    "max_drawdown": 175.85190292672291,
+    "mean_inventory": -73403.42,
+    "trade_count": 85516.0,
+    "turnover": 880421.3678244733
+  },
+  "tick_size": 9.999999999940612e-08
+}
