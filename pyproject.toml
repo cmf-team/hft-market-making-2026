@@ -1,23 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name = "hft-market-making-cmf"
-version = "0.0.0"
-description = "Default template for PDM package"
-authors = [
-    {name = "CMF Team", email = "cmfteam2018@gmail.com"},
-]
-dependencies = [
-    "pandas>=2.2.0"
-]
-
-requires-python = "==3.12.*"
+name = "mm-backtester"
+version = "0.1.0"
+description = "HFT backtester with Avellaneda-Stoikov market making strategies"
 readme = "README.md"
-license = {text = "MIT"}
-
-
-[tool.pdm]
-distribution = false
-
-[dependency-groups]
-dev = [
-    "pre-commit>=4.5.1",
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "sortedcontainers>=2.4",
+    "matplotlib>=3.7",
+    "pyyaml>=6.0",
+    "tqdm>=4.65",
 ]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[tool.setuptools.packages.find]
+include = ["mm_backtester*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
