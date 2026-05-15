@@ -1,0 +1,21 @@
+data:
+  lob_path: data/lob.csv
+  trades_path: data/trades.csv
+  n_levels: 5
+  duration_seconds: 60
+
+simulator:
+  execution_latency_us: 0
+  md_latency_us: 0
+
+strategy:
+  type: avellaneda_stoikov_2008
+  order_size: 1000.0
+  quote_interval_us: 100000
+  gamma: 0.5
+  sigma_window_us: 5000000
+  spread_formula: practical
+  max_inventory: 200000.0
+
+pnl:
+  fee_bps: 0.0
